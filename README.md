@@ -12,7 +12,7 @@ New to IoT automation in n8n? Read **[10 Essential Nodes for Automating the Phys
 
 | Project | What it does | Hardware | Essential nodes used | Blog post | Video |
 |---|---|---|---|---|---|
-| [Focus Mode](projects/focus-mode/) | A Nod prompt starts a focus session; n8n classifies incoming email and turns on a Philips Hue bulb when something is urgent. | Philips Hue bulb + Bridge | Philips Hue, Wait | [Read](LINK_TO_POST) | [Watch](LINK_TO_VIDEO) |
+| [Focus Mode](projects/focus-mode/) | A Nod prompt starts a focus session; n8n classifies incoming email and turns on a Philips Hue bulb when something is urgent. | Philips Hue bulb + Bridge | Philips Hue, Wait | [Read](https://blog.n8n.io/the-ambient-inbox-building-an-intelligent-notification-system-with-nod-and-philips-hue/?utm_source=github&utm_medium=referral&utm_campaign=2026_q4_glob_devrel-iot_content) | [Watch](LINK_TO_VIDEO) |
 
 
 ## How to use a project
