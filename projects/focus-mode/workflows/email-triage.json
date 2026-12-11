@@ -1,0 +1,262 @@
+{
+  "name": "Email Triage",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "23b20a60-8c21-4ee4-b379-117170aad694",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "RhDElP62nTSzWlQG",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        224,
+        192
+      ],
+      "id": "0f60ae19-5ede-4044-a7be-51eaf9ce63f2",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        592,
+        96
+      ],
+      "id": "f0c7470f-d4d0-44aa-a7e3-e4f11f23c34d",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "lightId": "8",
+        "additionalFields": {
+          "xy": "0.400, 0.255"
+        }
+      },
+      "type": "n8n-nodes-base.philipsHue",
+      "typeVersion": 1,
+      "position": [
+        592,
+        -96
+      ],
+      "id": "afff4369-2c37-4f6e-8aff-d6ceb87a20ab",
+      "name": "Turn on Light",
+      "credentials": {
+        "philipsHueOAuth2Api": {
+          "id": "ZhnuhOMJNYj7XHQZ",
+          "name": "Philips Hue account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.snippet }}{{ $json.Subject }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Urgent",
+              "description": "Classify an email as urgent if it requires immediate attention and delaying a response could result in meaningful negative consequences.\n\nExamples include:\n- Production outages or critical technical incidents.\n- Time-sensitive requests from leadership.\n- Immediate customer or partner escalations.\n- Deadlines requiring action within the next two hours.\n- Last-minute changes to imminent meetings or commitments.\n- Personal emergencies.\n\nThe use of words such as \"urgent,\" \"important,\" or \"ASAP\" alone does not qualify an email as urgent."
+            },
+            {
+              "category": "Not Urgent",
+              "description": "Classify an email as not urgent if it can reasonably wait until the focus session ends without meaningful negative consequences. This includes routine correspondence, newsletters, promotional emails, general announcements, status updates, non-critical requests, and meeting invitations for future dates."
+            }
+          ]
+        },
+        "options": {
+          "multiClass": false,
+          "fallback": "discard"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "3169d723-57f2-4aac-98e7-423f2c619dc5",
+      "name": "Decide Email Category"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        816,
+        -96
+      ],
+      "id": "c82ff7c9-57ed-43f2-b0f2-0ef7dca340da",
+      "name": "Hold Visual Notification",
+      "webhookId": "f6edcf20-e58d-4f91-8969-a563f7a6b193"
+    },
+    {
+      "parameters": {
+        "lightId": "8",
+        "on": false,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.philipsHue",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        -96
+      ],
+      "id": "3f7e3a73-6260-4ab5-aeeb-0a6f475be68d",
+      "name": "Turn Off Light",
+      "credentials": {
+        "philipsHueOAuth2Api": {
+          "id": "ZhnuhOMJNYj7XHQZ",
+          "name": "Philips Hue account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Gmail Trigger": [
+      {
+        "json": {
+          "id": "1a25ca70a622dc7f",
+          "threadId": "1a25c279c3fd5599",
+          "snippet": "I&#39;m meeting with the VP of Marketing in 10 mins. Could you send over last month&#39;s metrics for YouTube videos? -- April Gittens",
+          "payload": {
+            "mimeType": "multipart/alternative"
+          },
+          "sizeEstimate": 7232,
+          "historyId": "106054",
+          "internalDate": "1796850768000",
+          "labels": [
+            {
+              "id": "INBOX",
+              "name": "INBOX"
+            },
+            {
+              "id": "UNREAD",
+              "name": "UNREAD"
+            }
+          ],
+          "From": "April Gittens <no-name@gmail.com>",
+          "Subject": "Need an update of your metrics",
+          "To": "April Gittens <no-name@n8n.io>"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Decide Email Category",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Decide Email Category",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decide Email Category": {
+      "main": [
+        [
+          {
+            "node": "Turn on Light",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Turn on Light": {
+      "main": [
+        [
+          {
+            "node": "Hold Visual Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hold Visual Notification": {
+      "main": [
+        [
+          {
+            "node": "Turn Off Light",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "b500dba8-cd16-4a8c-99ae-1f4f955a7c22",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "aae7ed90aa0ba7ae56cd95ff53029c5638572f4a566ffd39eb0956a160efd2c1"
+  },
+  "nodeGroups": [],
+  "id": "9qlS3f5lZKdGdmFX",
+  "tags": []
+}

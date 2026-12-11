@@ -1,0 +1,359 @@
+{
+  "name": "Focus Mode",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "manage-focus-session",
+        "options": {}
+      },
+      "id": "466edab7-919f-44fb-8922-a3b8e51f7958",
+      "name": "Receive Focus Mode Request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        -176
+      ],
+      "webhookId": "9581521a-273a-4927-a4cd-205106892df7"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "1w9hKMlGywLe2YDX",
+          "mode": "list",
+          "cachedResultName": "focus-state",
+          "cachedResultUrl": "/projects/z8wx73shpiy4dNae/datatables/1w9hKMlGywLe2YDX"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "enabled": "={{ $json.body.enabled ?? true }}",
+            "session_id": "={{ $execution.id }}",
+            "started_at": "={{ $now.toISO() }}",
+            "expires_at": "={{ $now.plus({ minutes: Number($json.body.duration_minutes) }).toISO() }}",
+            "ended_at": "={{ null }}",
+            "duration_minutes": "={{ Number($json.body.duration_minutes) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "session_id",
+              "displayName": "session_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "enabled",
+              "displayName": "enabled",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "started_at",
+              "displayName": "started_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "expires_at",
+              "displayName": "expires_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ended_at",
+              "displayName": "ended_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "duration_minutes",
+              "displayName": "duration_minutes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "38325d05-ba5b-4c24-9071-f35543516bb5",
+      "name": "Create Focus Session",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "activate",
+        "workflowId": {
+          "__rl": true,
+          "value": "9qlS3f5lZKdGdmFX",
+          "mode": "list",
+          "cachedResultName": "EmailTriage (#9qlS3f5lZKdGdmFX)"
+        },
+        "additionalFields": {},
+        "requestOptions": {}
+      },
+      "id": "85938e6e-cf32-4644-bb6a-e32aa2a289c2",
+      "name": "Public Email Triage Workflow",
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        448,
+        -176
+      ],
+      "credentials": {
+        "n8nApi": {
+          "id": "yUcQG9WFGn6SyGTf",
+          "name": "n8n account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resume": "specificTime",
+        "dateTime": "={{ $('Create Focus Session').first().json.expires_at }}"
+      },
+      "id": "d23841e6-6362-42fe-a1bb-9c4f90e9ab49",
+      "name": "Wait Until Focus Session Expires",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        -176
+      ],
+      "webhookId": "af252ef7-ebbd-4135-be33-810e09dc0111"
+    },
+    {
+      "parameters": {
+        "operation": "deactivate",
+        "workflowId": {
+          "__rl": true,
+          "value": "9qlS3f5lZKdGdmFX",
+          "mode": "list",
+          "cachedResultName": "EmailTriage (#9qlS3f5lZKdGdmFX)"
+        },
+        "requestOptions": {}
+      },
+      "id": "fa80ffeb-c38a-4b27-8f0b-0863d5549be8",
+      "name": "Unpublish Email Triage Workflow",
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        896,
+        -176
+      ],
+      "credentials": {
+        "n8nApi": {
+          "id": "yUcQG9WFGn6SyGTf",
+          "name": "n8n account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "1w9hKMlGywLe2YDX",
+          "mode": "list",
+          "cachedResultName": "focus-state",
+          "cachedResultUrl": "/projects/z8wx73shpiy4dNae/datatables/1w9hKMlGywLe2YDX"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "session_id",
+              "keyValue": "={{ $('Create Focus Session').first().json.session_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "enabled": false,
+            "ended_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "session_id",
+              "displayName": "session_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "enabled",
+              "displayName": "enabled",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "started_at",
+              "displayName": "started_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "expires_at",
+              "displayName": "expires_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ended_at",
+              "displayName": "ended_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "duration_minutes",
+              "displayName": "duration_minutes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "ab983ca1-6aeb-4a93-a5db-2abb810806a2",
+      "name": "Update row(s)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        -176
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Receive Focus Mode Request": {
+      "main": [
+        [
+          {
+            "node": "Create Focus Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Focus Session": {
+      "main": [
+        [
+          {
+            "node": "Public Email Triage Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Public Email Triage Workflow": {
+      "main": [
+        [
+          {
+            "node": "Wait Until Focus Session Expires",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Until Focus Session Expires": {
+      "main": [
+        [
+          {
+            "node": "Unpublish Email Triage Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unpublish Email Triage Workflow": {
+      "main": [
+        [
+          {
+            "node": "Update row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "13e95507-dd47-4bf0-adcd-2309db5e9f02",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "aae7ed90aa0ba7ae56cd95ff53029c5638572f4a566ffd39eb0956a160efd2c1"
+  },
+  "nodeGroups": [],
+  "id": "iqJlhccoDEZakiXh",
+  "tags": []
+}
