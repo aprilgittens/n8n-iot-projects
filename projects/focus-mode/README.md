@@ -2,7 +2,7 @@
 
 Protect your deep work without missing what's urgent. A Nod prompt starts a focus session, and while it's active, n8n reads your incoming email, classifies each message by urgency, and turns on a Philips Hue bulb when something needs your attention. Everything else waits until you're done.
 
-**Blog post:** [The Ambient Inbox: Building an Intelligent Notification System with Nod and Philips Hue](https://blog.n8n.io/the-ambient-inbox-building-an-intelligent-notification-system-with-nod-and-philips-hue/?utm_source=github&utm_medium=referral&utm_campaign=2026_q4_glob_devrel-iot_content) · **Video:** [Watch](LINK_TO_VIDEO)
+**Blog post:** [The Ambient Inbox: Building an Intelligent Notification System with Nod and Philips Hue](https://blog.n8n.io/the-ambient-inbox-building-an-intelligent-notification-system-with-nod-and-philips-hue/?utm_source=github&utm_medium=referral&utm_campaign=2026_q4_glob_devrel-iot_content) · **Video:** [Coming Soon](https://www.youtube.com/@prettywiredbuilds)
 
 **Focus Mode Workflow**
 
