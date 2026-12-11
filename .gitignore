@@ -1,2 +1,5 @@
 # Ignore everything inside the templates folder
 templates/*
+
+# macOS Finder metadata
+.DS_Store
